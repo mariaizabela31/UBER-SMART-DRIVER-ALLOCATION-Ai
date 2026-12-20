@@ -108,26 +108,19 @@ Pentru teste:
 ```bash
 python -m pytest
 ```
-
 ## 7. Testarea și evaluarea
 Modelul este evaluat folosind:
 
-$$
-MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
-$$
+MAE = (1/n) · Σ(i=1…n) |yᵢ − ŷᵢ|
 
-$$
-RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
-$$
+RMSE = √[(1/n) · Σ(i=1…n) (yᵢ − ŷᵢ)²]
 
-$$
-R^2=1-\frac{\sum_i(y_i-\hat{y}_i)^2}{\sum_i(y_i-\bar{y})^2}
-$$
+R² = 1 − [Σᵢ (yᵢ − ŷᵢ)²] / [Σᵢ (yᵢ − ȳ)²]
 
-MAE și RMSE măsoară eroarea de predicție, iar $R^2$ descrie proporția variației explicate de model. Valorile efective sunt generate la rularea programului și nu sunt prestabilite în această documentație.
+MAE și RMSE măsoară eroarea de predicție, iar `R²` descrie proporția variației explicate de model. Valorile efective sunt generate la rularea programului și nu sunt prestabilite în această documentație.
 
 ## 8. Impact economic estimat
-O distribuire mai bună a șoferilor poate reduce diferențele dintre zonele cu cerere mare și cele cu disponibilitate excedentară. Programul calculează un indicator simplificat al cererii neacoperite, definit ca suma valorilor pozitive $d_i-x_i$. Acesta este doar un proxy matematic, nu o măsurare directă a timpului de așteptare sau a veniturilor Uber.
+O distribuire mai bună a șoferilor poate reduce diferențele dintre zonele cu cerere mare și cele cu disponibilitate excedentară. Programul calculează un indicator simplificat al cererii neacoperite, definit ca suma valorilor pozitive `dᵢ − xᵢ`. Acesta este doar un proxy matematic, nu o măsurare directă a timpului de așteptare sau a veniturilor Uber.
 
 ## 9. Limite
 - Datele sunt sintetice și nu reprezintă date operaționale Uber.
