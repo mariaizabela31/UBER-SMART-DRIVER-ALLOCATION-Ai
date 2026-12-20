@@ -23,62 +23,47 @@ Sistemul are două module:
 Flux: date istorice → matrice de caracteristici → regresie OLS → cerere estimată → optimizare → recomandare de alocare.
 
 ## 4. Fundamentare matematică
-
 ### 4.1 Reprezentarea datelor prin matrice și vectori
 Fiecare observație reprezintă o zonă și un interval orar. Matricea caracteristicilor este:
 
-$$
-X = \begin{bmatrix}
-1 & h_1 & h_1^2 & w_1 & r_1 & e_1 & z_{1,1} & \cdots \\
-1 & h_2 & h_2^2 & w_2 & r_2 & e_2 & z_{2,1} & \cdots \\
-\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots
-\end{bmatrix}
-$$
+X = [1, h, h², w, r, e, z₁, z₂, ..., zₖ]
+
+Fiecare linie din X reprezintă o observație (o zonă într-un anumit interval orar), iar fiecare coloană reprezintă o caracteristică.
 
 unde:
-- $h$ = ora zilei;
-- $w$ = indicator de weekend;
-- $r$ = indicator de precipitații;
-- $e$ = indicator de eveniment;
-- $z$ = variabile binare pentru zone.
+- `h` = ora zilei;
+- `w` = indicator de weekend;
+- `r` = indicator de precipitații;
+- `e` = indicator de eveniment;
+- `z` = variabile binare pentru zone.
 
-Vectorul $y$ conține cererea observată, iar vectorul $\beta$ conține coeficienții modelului.
+Vectorul `y` conține cererea observată, iar vectorul `β` conține coeficienții modelului.
 
 ### 4.2 Regresia liniară multiplă
 Modelul estimează relația:
 
-$$
-\hat{y}=X\beta
-$$
+ŷ = X · β
 
 Coeficienții sunt calculați prin metoda celor mai mici pătrate:
 
-$$
-\hat{\beta}=(X^T X)^{-1}X^T y
-$$
+β̂ = (Xᵀ · X)⁻¹ · Xᵀ · y
 
-Transpusa $X^T$ schimbă liniile în coloane. Produsul $X^T X$ formează matricea Gram. Pentru folosirea inversei, matricea trebuie să fie nesingulară, adică determinantul să fie diferit de zero:
+Transpusa `Xᵀ` schimbă liniile în coloane. Produsul `Xᵀ · X` formează matricea Gram. Pentru folosirea inversei, matricea trebuie să fie nesingulară, adică determinantul să fie diferit de zero:
 
-$$
-\det(X^T X)\ne 0
-$$
+det(Xᵀ · X) ≠ 0
 
 În program, determinantul și rangul matricei sunt verificate înainte de calculul inversei. În cazul unei matrice singulare, programul oprește calculul cu un mesaj de eroare.
 
 ### 4.3 Optimizarea alocării
-Notăm cu $d_i$ cererea estimată în zona $i$, iar cu $x_i$ numărul de șoferi alocați. Se urmărește minimizarea funcției:
+Notăm cu `dᵢ` cererea estimată în zona `i`, iar cu `xᵢ` numărul de șoferi alocați. Se urmărește minimizarea funcției:
 
-$$
-J(x)=\sum_{i=1}^{n}\frac{(d_i-x_i)^2}{\max(d_i,1)}
-$$
+J(x) = Σ(i=1…n) [(dᵢ − xᵢ)² / max(dᵢ, 1)]
 
 cu restricțiile:
 
-$$
-x_i\in\mathbb{Z}_{\geq 0},\qquad \sum_{i=1}^{n}x_i=N
-$$
+xᵢ ∈ {0, 1, 2, ...}, iar Σ(i=1…n) xᵢ = N
 
-unde $N$ este numărul total de șoferi disponibili. Algoritmul adaugă pe rând câte un șofer în zona în care această decizie reduce cel mai mult funcția-obiectiv. Astfel, flota totală este păstrată, iar alocarea este un număr întreg.
+unde `N` este numărul total de șoferi disponibili. Algoritmul adaugă pe rând câte un șofer în zona în care această decizie reduce cel mai mult funcția-obiectiv. Astfel, flota totală este păstrată, iar alocarea este un număr întreg.
 
 ## 5. Algoritmul AI
 Modelul este un exemplu de învățare supervizată: învață relația dintre caracteristicile observațiilor și cererea cunoscută din setul de antrenare. Datele sunt împărțite temporal: primele 24 de zile sunt folosite la antrenare, iar ultimele 6 zile la testare.
